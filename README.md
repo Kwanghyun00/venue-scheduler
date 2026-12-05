@@ -1,40 +1,47 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# venue-scheduler
 
-## Getting Started
+공연장 대관과 사전 답사 일정을 한 곳에서 관리하는 웹앱 시제품이에요.
+공연 단체는 공연장을 둘러보고 대관이나 답사를 신청하고, 공연장 담당자는 캘린더에서 신청 현황을 확인하고 처리해요.
 
-First, run the development server:
+A prototype web app for booking performance venues in Korea.
+Performing-arts companies browse venues and request rentals or site visits.
+Venue managers see every request on a calendar and handle them in one place.
+
+> **Status:** prototype (2025). Not in active development.
+
+## Features
+
+- **Venue list and detail** (`/venues`, `/venues/[id]`): capacity, location and a booking calendar
+- **Requests** for confirmed rentals (`booking`) and pre-visit inquiries (`inquiry`)
+- **Two roles**
+  - *Organizer* (공연 단체): `/my/projects`, `/my/reservations`
+  - *Manager* (공연장 담당자): `/host/venues`, `/host/reservations`, `/host/users`
+- **Calendar view** built on `react-big-calendar`
+
+## Stack
+
+Next.js 15 (App Router) · React 18 · TypeScript · Supabase (`@supabase/ssr`) · Tailwind CSS · date-fns
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local` with your Supabase project values:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Project layout
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-=======
-# venue-scheduler
->>>>>>> 7ff26e5444be31283cb4db70a2ac9d81c9dbdf88
+```
+src/
+├── app/          # pages: venues, dashboard, my/*, host/*, login
+├── components/   # calendar, booking modal, dashboards, header/footer
+├── context/      # auth state
+└── lib/          # types, sample data, Supabase clients
+```
